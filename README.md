@@ -1,8 +1,9 @@
 # Appointment System
 
-A Java 21 and Spring Boot REST API for independent professionals to manage their agenda
-and share available appointment times. It is a portfolio project focused on reliable
-scheduling, tenant isolation, and tests against a real PostgreSQL database.
+A Java 21 and Spring Boot REST API for independent professionals to manage their
+agendas and accept public appointment requests. PostgreSQL prevents overlapping
+appointments for the same professional, even when requests arrive concurrently
+with different start times.
 
 ## Project status
 
@@ -12,9 +13,10 @@ page, approval and decline emails, reminders, and a local Docker Compose demo.
 
 ## Backend engineering highlights
 
-- **Concurrent bookings.** PostgreSQL enforces a per-professional exclusion constraint
-  on appointment intervals. Integration tests exercise overlapping writes using
-  independent transactions.
+- **Concurrent bookings.** A PostgreSQL exclusion constraint protects appointment
+  intervals. In the [v1.0.0 integration test](https://github.com/pedro-vieiraf/appointment-system/blob/v1.0.0/src/test/java/com/pedrovieira/appointmentsystem/AppointmentFlowIntegrationTest.java#L691-L702),
+  two competing one-hour requests start 30 minutes apart. The API returns one
+  `201 Created` and one `409 Conflict`, and only one appointment is stored.
 - **Transactional email queue.** The appointment decision and its notification are
   committed together. A background worker locks pending rows and retries failed
   SMTP submissions.
