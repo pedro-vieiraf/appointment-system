@@ -43,7 +43,7 @@ class OpenApiIntegrationTest {
     mockMvc.perform(get("/v3/api-docs"))
         .andExpect(status().isOk())
         .andExpect(jsonPath("$.paths['/auth/login'].post.responses.keys()",
-            containsInAnyOrder("200", "400", "401")))
+            containsInAnyOrder("200", "400", "401", "429")))
         .andExpect(jsonPath(appointments + ".post.responses.keys()",
             containsInAnyOrder("201", "400", "403", "409")))
         .andExpect(jsonPath("$.paths['/appointments/{id}'].delete.responses['204'].content")

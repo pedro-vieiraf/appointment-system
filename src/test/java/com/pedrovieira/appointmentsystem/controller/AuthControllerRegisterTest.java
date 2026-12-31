@@ -15,6 +15,7 @@ import com.pedrovieira.appointmentsystem.entity.User;
 import com.pedrovieira.appointmentsystem.exception.users.EmailAlreadyExistsException;
 import com.pedrovieira.appointmentsystem.security.JwtAuthenticationFilter;
 import com.pedrovieira.appointmentsystem.service.AuthenticationService;
+import com.pedrovieira.appointmentsystem.service.LoginAttemptLimiter;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
@@ -37,6 +38,8 @@ public class AuthControllerRegisterTest {
 
   @MockitoBean
   private AuthenticationService authenticationService;
+  @MockitoBean
+  private LoginAttemptLimiter loginAttemptLimiter;
 
   @MockitoBean
   private JwtAuthenticationFilter jwtAuthenticationFilter;

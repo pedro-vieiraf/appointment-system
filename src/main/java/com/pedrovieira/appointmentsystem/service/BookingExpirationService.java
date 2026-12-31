@@ -16,6 +16,7 @@ public class BookingExpirationService {
 
   private final AppointmentRepository appointmentRepository;
   private final BookingRequestLimiter requestLimiter;
+  private final LoginAttemptLimiter loginLimiter;
   private final Clock clock;
 
   /** Expires pending requests that the professional can no longer approve. */
@@ -25,5 +26,6 @@ public class BookingExpirationService {
     var now = clock.instant();
     appointmentRepository.expirePendingHolds(null, LocalDateTime.ofInstant(now, ZoneOffset.UTC));
     requestLimiter.deleteExpired(now);
+    loginLimiter.deleteExpired(now);
   }
 }
