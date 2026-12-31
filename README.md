@@ -104,6 +104,9 @@ docker compose up -d postgres
 The `dev` profile expects `appointment_system` at `localhost:5432`.
 Override the connection using `SPRING_DATASOURCE_URL`,
 `SPRING_DATASOURCE_USERNAME`, and `SPRING_DATASOURCE_PASSWORD`.
+The `dev` profile creates a new JWT key on each start, so log in again after a restart.
+Outside `dev`, set `JWT_SECRET` to a random value of at least 32 bytes. The application
+does not start without it.
 To enable booking and delivery outside the demo, use the settings below.
 
 The appointment list supports `title`, inclusive `startDate` and `endDate`,
