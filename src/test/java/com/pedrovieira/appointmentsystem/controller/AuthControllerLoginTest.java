@@ -11,6 +11,7 @@ import com.pedrovieira.appointmentsystem.dto.response.LoginResponse;
 import com.pedrovieira.appointmentsystem.exception.users.InvalidCredentialsException;
 import com.pedrovieira.appointmentsystem.security.JwtAuthenticationFilter;
 import com.pedrovieira.appointmentsystem.service.AuthenticationService;
+import com.pedrovieira.appointmentsystem.service.LoginAttemptLimiter;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
@@ -32,6 +33,8 @@ public class AuthControllerLoginTest {
 
   @MockitoBean
   private AuthenticationService authenticationService;
+  @MockitoBean
+  private LoginAttemptLimiter loginAttemptLimiter;
   @Autowired
   private ObjectMapper objectMapper;
   @MockitoBean

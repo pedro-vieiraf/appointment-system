@@ -11,37 +11,50 @@
 <body>
   <main class="booking" data-link-id="{{LINK_ID}}" data-time-zone="{{TIME_ZONE}}"
         data-booking-enabled="{{BOOKING_ENABLED}}" data-fixed-offset="{{FIXED_OFFSET}}">
-    <header>
+    <header class="page-header">
       <h1>Solicitar agendamento</h1>
-      <p>Escolha um horário disponível e envie sua solicitação ao profissional.</p>
+      <p>Escolha um horário e informe seus dados para enviar o pedido.</p>
     </header>
     <div class="layout">
-      <section aria-labelledby="availability-heading">
-        <h2 id="availability-heading">Horários disponíveis</h2>
+      <section class="availability" aria-labelledby="availability-heading">
+        <h2 id="availability-heading">Escolha um horário</h2>
         <label for="date">Data</label>
-        <input id="date" type="date" required>
-        <p class="muted">Fuso da agenda <span id="time-zone">{{TIME_ZONE}}</span></p>
-        <p id="slot-status" role="status"></p>
-        <button id="reload" type="button" hidden>Consultar novamente</button>
+        <input id="date" type="date" aria-describedby="agenda-zone" required>
+        <p id="agenda-zone" class="meta">Fuso da agenda · <span id="time-zone">{{TIME_ZONE}}</span></p>
+        <p id="slot-status" class="notice" role="status"></p>
+        <button id="reload" class="secondary" type="button" hidden>Tentar novamente</button>
         <fieldset id="slots" hidden>
-          <legend>Escolha um horário</legend>
+          <legend class="visually-hidden">Horários disponíveis</legend>
           <div id="slot-options" class="slots"></div>
         </fieldset>
       </section>
-      <section aria-labelledby="contact-heading">
+      <section class="contact" aria-labelledby="contact-heading">
         <h2 id="contact-heading">Seus dados</h2>
-        <p id="booking-disabled" role="status" hidden>
+        <p id="booking-disabled" class="notice" role="status" hidden>
           A agenda está disponível para consulta, mas não está recebendo solicitações.
         </p>
-        <form id="booking-form">
-          <label for="name">Nome</label>
-          <input id="name" name="name" autocomplete="name" maxlength="100" required>
-          <label for="email">E-mail</label>
-          <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
-          <p id="chosen-slot" class="muted" aria-live="polite">Escolha um horário na agenda.</p>
-          <button id="submit" type="submit" disabled>Enviar solicitação</button>
+        <form id="booking-form" hidden>
+          <div class="selection">
+            <p class="meta">Horário da solicitação</p>
+            <p id="chosen-slot" role="status">Escolha um horário na agenda</p>
+          </div>
+          <div class="field">
+            <label for="name">Nome</label>
+            <input id="name" name="name" autocomplete="name" maxlength="100" required>
+          </div>
+          <div class="field">
+            <label for="email">E-mail</label>
+            <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
+          </div>
+          <button id="submit" type="submit" aria-describedby="approval-note" disabled>
+            Enviar solicitação
+          </button>
+          <p id="approval-note" class="meta">O agendamento só é confirmado após a aprovação do profissional.</p>
         </form>
-        <p id="booking-status" role="status" aria-live="polite" tabindex="-1"></p>
+        <div class="feedback">
+          <div id="booking-status" class="notice" role="status" tabindex="-1"></div>
+          <button id="review-slots" class="secondary" type="button" hidden>Ver horários atualizados</button>
+        </div>
       </section>
     </div>
     <noscript>Ative o JavaScript para consultar horários e enviar uma solicitação.</noscript>
