@@ -7,10 +7,12 @@ import com.pedrovieira.appointmentsystem.dto.response.RegisterResponse;
 import com.pedrovieira.appointmentsystem.entity.User;
 import com.pedrovieira.appointmentsystem.exception.ErrorResponse;
 import com.pedrovieira.appointmentsystem.service.AuthenticationService;
+import com.pedrovieira.appointmentsystem.service.LoginAttemptLimiter;
 import com.pedrovieira.appointmentsystem.validation.OrderedValidation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -30,6 +32,7 @@ import org.springframework.web.bind.annotation.RestController;
 public class AuthController {
 
   private final AuthenticationService authenticationService;
+  private final LoginAttemptLimiter loginLimiter;
 
   /**
    * Post Route for creating new User.
@@ -70,10 +73,16 @@ public class AuthController {
   @ApiResponse(responseCode = "401", description = "Invalid credentials",
       content = @Content(mediaType = "application/json",
       schema = @Schema(implementation = ErrorResponse.class)))
+  @ApiResponse(responseCode = "429", description = "Too many failed attempts from this address",
+      content = @Content(mediaType = "application/json",
+      schema = @Schema(implementation = ErrorResponse.class)))
   public ResponseEntity<LoginResponse> login(
-      @Valid @RequestBody LoginRequest request
+      @Valid @RequestBody LoginRequest request, HttpServletRequest httpRequest
   ) {
+    String address = httpRequest.getRemoteAddr();
+    loginLimiter.recordAttempt(address);
     LoginResponse response = authenticationService.login(request);
+    loginLimiter.discountSuccess(address);
     return ResponseEntity.ok(response);
   }
 }

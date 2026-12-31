@@ -9,6 +9,7 @@ import com.pedrovieira.appointmentsystem.exception.users.EmailAlreadyExistsExcep
 import com.pedrovieira.appointmentsystem.exception.users.EmailNotFoundException;
 import com.pedrovieira.appointmentsystem.exception.users.InvalidCredentialsException;
 import com.pedrovieira.appointmentsystem.exception.users.InvalidPasswordException;
+import com.pedrovieira.appointmentsystem.exception.users.TooManyLoginAttemptsException;
 import jakarta.servlet.http.HttpServletRequest;
 import java.time.LocalDateTime;
 import org.postgresql.util.PSQLException;
@@ -270,6 +271,17 @@ public class GlobalExceptionHandler {
       InvalidAvailabilityException exception, HttpServletRequest request
   ) {
     return createErrorResponse(HttpStatus.BAD_REQUEST, exception.getMessage(), request);
+  }
+
+  /** Tells the client when it can try to log in again. */
+  @ExceptionHandler(TooManyLoginAttemptsException.class)
+  public ResponseEntity<ErrorResponse> handleTooManyLoginAttempts(
+      TooManyLoginAttemptsException exception, HttpServletRequest request
+  ) {
+    return ResponseEntity.status(HttpStatus.TOO_MANY_REQUESTS)
+        .header(HttpHeaders.RETRY_AFTER, String.valueOf(exception.getRetryAfterSeconds()))
+        .body(createErrorResponse(
+            HttpStatus.TOO_MANY_REQUESTS, exception.getMessage(), request));
   }
 
   /** Returns an actionable public booking error in the standard format. */

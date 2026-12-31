@@ -113,6 +113,12 @@ The appointment list supports `title`, inclusive `startDate` and `endDate`,
 and the standard `page`, `size`, and `sort` parameters. The default is
 `page=0&size=10&sort=appointmentDate,asc`.
 
+### Limit failed logins
+
+After 10 failed logins from one client address within 15 minutes, `POST /auth/login`
+returns `429` and `Retry-After`. Change the limits with `AUTH_LOGIN_RATE_LIMIT` and
+`AUTH_LOGIN_RATE_WINDOW`. This limit does not stop guesses spread across many addresses.
+
 ### Configure email
 
 Reminders and guest decision emails are independently opt-in. Configure the SMTP
@@ -194,7 +200,7 @@ the guest's `name`, `email`, local `date`, and the exact UTC `start` from the sl
 A successful request returns `201 Created` and holds the slot until the review deadline
 or the appointment start, whichever comes first. An address can have only one active
 request per agenda. Requests above the rate limit return `429` and `Retry-After`.
-The rate limiter uses the network address reported by the server. Configure trusted
+Both rate limiters use the network address reported by the server. Configure trusted
 proxy handling at deployment when traffic passes through a reverse proxy.
 
 ### 3. Decide the request and check the agenda
